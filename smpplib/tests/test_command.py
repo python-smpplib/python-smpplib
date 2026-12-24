@@ -47,3 +47,14 @@ def test_unrecognised_optional_parameters():
                   b'submit date:200319131913 done date:200319131913 stat:DELIVRD err:000 text:'
                   b'\x14\x03\x00\x07(null)\x00\x14\x02\x00\x04612\x00'
         )
+
+
+def test_deliver_sm_ussd_service_op():
+    client = Client("localhost", 5679)
+    pdu = DeliverSM('deliver_sm', client=client)
+    pdu.parse(
+        b'\x00\x00\x00\x26\x00\x00\x00\x05\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x011\x00\x01\x012\x00'
+        b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x05\x01\x00\x01\x02'
+    )
+
+    assert pdu.ussd_service_op == 2

@@ -672,7 +672,7 @@ class SubmitSM(Command):
         # Optional params
         'user_message_reference': Param(type=int, size=2),
         'source_port': Param(type=int, size=2),
-        'source_addr_subunit': Param(type=int, size=2),
+        'source_addr_subunit': Param(type=int, size=1),
         'destination_port': Param(type=int, size=2),
         'dest_addr_subunit': Param(type=int, size=1),
         'sar_msg_ref_num': Param(type=int, size=2),

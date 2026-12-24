@@ -10,6 +10,7 @@ from smpplib.gsm import gsm_encode, make_parts, make_parts_encoded
 @mark.parametrize('plaintext, encoded_text', [
     (u'@', b'\x00'),
     (u'^', b'\x1B\x14'),
+    (u'§', b'\x5F'),
 ])
 def test_gsm_encode(plaintext, encoded_text):
     assert gsm_encode(plaintext) == encoded_text
@@ -17,6 +18,7 @@ def test_gsm_encode(plaintext, encoded_text):
 
 @mark.parametrize('plaintext', [
     (u'Ая',),
+    u'`',
 ])
 def test_gsm_encode_unicode_error(plaintext):
     with raises(UnicodeError):

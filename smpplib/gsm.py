@@ -45,7 +45,7 @@ def make_parts(text, encoding=consts.SMPP_ENCODING_DEFAULT, use_udhi=True):
 # http://stackoverflow.com/questions/2452861/python-library-for-converting-plain-text-ascii-into-gsm-7-bit-character-set
 GSM_CHARACTER_TABLE = (
     u"@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞ\x1bÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>"
-    u"?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ`¿abcdefghijklmnopqrstuvwxyzäöñüà"
+    u"?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà"
     u"````````````````````^```````````````````{}`````\\````````````[~]`"
     u"|````````````````````````````````````€``````````````````````````"
 )
@@ -53,6 +53,9 @@ GSM_CHARACTER_TABLE = (
 
 def gsm_encode(plaintext):
     """Performs default GSM 7-bit encoding. Beware it's vendor-specific and not recommended for use."""
+    # The table uses "`" to mark unassigned codes; the character itself is not in GSM 7-bit.
+    if u'`' in plaintext:
+        raise UnicodeError(plaintext)
     try:
         return b''.join(
             six.int2byte(index) if index < 0x80 else b'\x1B' + six.int2byte(index - 0x80)

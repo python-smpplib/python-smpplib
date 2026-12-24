@@ -1,6 +1,6 @@
 from smpplib import consts, exceptions
 from smpplib.client import Client
-from smpplib.command import DeliverSM
+from smpplib.command import DeliverSM, SubmitSM
 
 import pytest
 
@@ -47,3 +47,10 @@ def test_unrecognised_optional_parameters():
                   b'submit date:200319131913 done date:200319131913 stat:DELIVRD err:000 text:'
                   b'\x14\x03\x00\x07(null)\x00\x14\x02\x00\x04612\x00'
         )
+
+
+def test_submit_sm_source_addr_subunit_is_one_byte():
+    client = Client("localhost", 5679)
+    pdu = SubmitSM('submit_sm', client=client, source_addr='1', destination_addr='2', source_addr_subunit=1)
+
+    assert pdu.generate().endswith(b'\x00\x0d\x00\x01\x01')
